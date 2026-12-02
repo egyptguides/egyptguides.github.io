@@ -323,6 +323,19 @@ details.credits ul{margin:8px 0 0;padding-inline-start:18px}
   </div>
 </section>
 
+<section id="guide" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker" data-i18n="guide_kick">Your guide in Cairo</span><h2 data-i18n="guide_h">Meet Abdulrahman — licensed, professional tour guide</h2><p data-i18n="guide_p">Egypt Guide is run by Abdulrahman Ahmed, a licensed tour guide based in Cairo. I plan and lead every trip myself — no middlemen and no hand-offs — so the person you message on WhatsApp is the same person who meets you on the day.</p></div>
+    <p style="max-width:62ch" data-i18n="guide_p2">I specialise in tailor-made private tours across Cairo and Egypt: the famous sights, and the neighbourhoods and everyday life most visitors never see. Tours run in Arabic, English or German, at your pace, with honest prices agreed before you book.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      <span class="pill" data-i18n="guide_c1">Licensed tour guide</span>
+      <span class="pill" data-i18n="guide_c2">Private &amp; small-group tours</span>
+      <span class="pill" data-i18n="guide_c3">Arabic · English · German</span>
+      <span class="pill" data-i18n="guide_c4">Verified host on SimSem</span>
+    </div>
+  </div>
+</section>
+
 <section id="reviews" style="padding-top:10px">
   <div class="wrap">
     <div class="sec-head"><h2 data-i18n="rev_h">Guest reviews</h2></div>
@@ -1752,6 +1765,9 @@ Object.assign(I18N.ar,{rev_h:"آراء الضيوف",rev_empty:"آراء الض�
 Object.assign(I18N.en,{sg_h:"Smaller group? There is a discount",sg_p:"If your group is smaller than the group size, there is a discount to support travelers. Message me on WhatsApp with your group size."});
 Object.assign(I18N.de,{sg_h:"Kleinere Gruppe? Es gibt einen Rabatt",sg_p:"Ist Ihre Gruppe kleiner als die Gruppengröße, gibt es einen Rabatt zur Unterstützung von Reisenden. Schreiben Sie mir auf WhatsApp mit Ihrer Gruppengröße."});
 Object.assign(I18N.ar,{sg_h:"مجموعتك أصغر؟ فيه خصم",sg_p:"لو العدد أقل من حجم المجموعة بيكون في خصم لدعم المسافرين. ابعتلي على واتساب بعدد مجموعتك."});
+Object.assign(I18N.en,{guide_kick:"Your guide in Cairo",guide_h:"Meet Abdulrahman — licensed, professional tour guide",guide_p:"Egypt Guide is run by Abdulrahman Ahmed, a licensed tour guide based in Cairo. I plan and lead every trip myself — no middlemen and no hand-offs — so the person you message on WhatsApp is the same person who meets you on the day.",guide_p2:"I specialise in tailor-made private tours across Cairo and Egypt: the famous sights, and the neighbourhoods and everyday life most visitors never see. Tours run in Arabic, English or German, at your pace, with honest prices agreed before you book.",guide_c1:"Licensed tour guide",guide_c2:"Private & small-group tours",guide_c3:"Arabic · English · German",guide_c4:"Verified host on SimSem"});
+Object.assign(I18N.de,{guide_kick:"Ihr Reiseleiter in Kairo",guide_h:"Abdulrahman — lizenzierter, professioneller Reiseleiter",guide_p:"Egypt Guide wird von Abdulrahman Ahmed geführt, einem lizenzierten Reiseleiter mit Sitz in Kairo. Ich plane und leite jede Tour selbst — ohne Vermittler und ohne Übergaben — die Person, der Sie auf WhatsApp schreiben, ist dieselbe, die Sie am Tag der Tour trifft.",guide_p2:"Ich bin spezialisiert auf maßgeschneiderte Privattouren in Kairo und ganz Ägypten: die berühmten Sehenswürdigkeiten und die Viertel und den Alltag, die die meisten Besucher nie sehen. Touren auf Arabisch, Englisch oder Deutsch, in Ihrem Tempo und zu ehrlichen Preisen, die vor der Buchung vereinbart werden.",guide_c1:"Lizenzierter Reiseleiter",guide_c2:"Private Touren & Kleingruppen",guide_c3:"Arabisch · Englisch · Deutsch",guide_c4:"Verifizierter Gastgeber auf SimSem"});
+Object.assign(I18N.ar,{guide_kick:"مرشدك في القاهرة",guide_h:"قابل عبدالرحمن — مرشد سياحي مرخص ومحترف",guide_p:"Egypt Guide بيديرها عبدالرحمن أحمد، مرشد سياحي مرخص مقيم في القاهرة. أنا اللي بخطط وبنفذ كل رحلة بنفسي — من غير وسطاء ولا تسليم لحد تاني — فاللي بتكلمه على واتساب هو نفسه اللي هيقابلك يوم الرحلة.",guide_p2:"متخصص في الرحلات الخاصة المصممة على مقاسك في القاهرة ومصر: المعالم المشهورة، والأحياء والحياة اليومية اللي أغلب الزوار مش بيشوفوها. الرحلات بالعربي أو الإنجليزي أو الألماني، على إيقاعك، وبأسعار صادقة متفق عليها قبل الحجز.",guide_c1:"مرشد سياحي مرخص",guide_c2:"رحلات خاصة ومجموعات صغيرة",guide_c3:"عربي · إنجليزي · ألماني",guide_c4:"مضيف موثّق على SimSem"});
 var REVIEWS=[];
 function renderReviews(){
   var box=document.getElementById("revList"),em=document.getElementById("revEmpty"); if(!box)return;
