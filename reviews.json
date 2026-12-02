@@ -1,4 +1,1 @@
-{
-  "_help": "Add real reviews only. To hide one set show to false. Fields: name, country, date, text_en, text_ar, stars (1-5, optional).",
-  "reviews": []
-}
+{"_help":"Add real reviews only. To hide one set show to false. Fields: name, country, date, trip (trip id from trip.html, so the review also appears on that trip's page), text_en, text_ar, text_de, stars (1-5, optional).","reviews":[]}

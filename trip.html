@@ -194,9 +194,11 @@ function render(){
     galleryHtml(t.id, t.t[lang])+
     '<h2>'+U("price_h")+'</h2><div class="pricebox"><span class="price">'+priceHtml(t)+'</span>'+((t.p&&t.g)?'<p class="route-note" style="margin:8px 0 0">'+U("incl")+'</p>':'')+'</div>'+
     faq+
+    '<div id="tripReviews"></div>'+
     '<a class="cta" href="'+wa+'" target="_blank" rel="noopener">'+U("cta")+'</a>'+
     '<p class="route-note ig-follow"><a href="https://www.instagram.com/egypt_guides/" target="_blank" rel="noopener">'+U("ig_follow")+'</a></p>';
   lbItems = galleryItems(t.id);
+  if(window.fillReviews) fillReviews(t.id);
   app.querySelectorAll(".gallery button").forEach(function(b){ b.addEventListener("click", function(){ lbOpen(+b.dataset.n); }); });
 }
 (function(){
@@ -216,6 +218,30 @@ document.querySelectorAll(".lang-chip[data-lang]").forEach(function(b){ b.addEve
   document.addEventListener("keydown",function(e){ if(!b.classList.contains("open")) return; if(e.key==="Escape") lbClose(); if(e.key==="ArrowRight") lbShow(lbPos+(document.documentElement.dir==="rtl"?-1:1)); if(e.key==="ArrowLeft") lbShow(lbPos+(document.documentElement.dir==="rtl"?1:-1)); });
 })();
 render();
+</script>
+<script>
+var TRIP_REVIEWS=null;
+function escHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
+function fillReviews(tid){
+  var box=document.getElementById("tripReviews"); if(!box) return;
+  function paint(){
+    if(!TRIP_REVIEWS) return;
+    var list=TRIP_REVIEWS.filter(function(r){return r&&r.show===true&&r.trip===tid});
+    if(!list.length){ box.innerHTML=""; return; }
+    var H={en:"What guests say",ar:"آراء الضيوف",de:"Was Gäste sagen"};
+    var h='<h2>'+(H[lang]||H.en)+'</h2>';
+    list.forEach(function(r){
+      var tx=(lang==="ar"?r.text_ar:(lang==="de"?(r.text_de||r.text_en):r.text_en))||r.text_en||r.text_ar||"";
+      var s="★".repeat(Math.max(1,Math.min(5,(r.stars|0)||5)));
+      var n=[r.name,r.country].filter(Boolean).join(", ");
+      h+='<div class="faq-item"><p>'+s+" "+escHtml(tx)+'</p><strong>'+escHtml(n)+'</strong></div>';
+    });
+    box.innerHTML=h;
+  }
+  if(TRIP_REVIEWS){ paint(); return; }
+  fetch("reviews.json",{cache:"no-cache"}).then(function(x){return x.json()}).then(function(j){TRIP_REVIEWS=j.reviews||[];paint();}).catch(function(){});
+}
+(function(){ var tid=new URLSearchParams(location.search).get("id"); if(tid) fillReviews(tid); })();
 </script>
 </body>
 </html>
