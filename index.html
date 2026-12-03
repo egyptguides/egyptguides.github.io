@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "egyptguide", "alternateName": "EGYPT GUIDES", "url": "https://egyptguides.github.io/", "image": "https://egyptguides.github.io/images/og-cover.jpg", "logo": "https://egyptguides.github.io/apple-touch-icon.png", "description": "Private and small-group tours in Cairo, Giza, Alexandria and beyond with a local guide. Tours in English, German and Arabic.", "telephone": "+201068635116", "email": "egyptguide21@gmail.com", "priceRange": "$45 - $600", "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG"}, "areaServed": ["Cairo", "Giza", "Alexandria", "Egypt"], "knowsLanguage": ["en", "de", "ar"], "sameAs": ["https://www.instagram.com/egypt_guides/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "egyptguide", "alternateName": "EGYPT GUIDES", "url": "https://egyptguides.github.io/", "image": "https://egyptguides.github.io/images/og-cover.jpg", "logo": "https://egyptguides.github.io/apple-touch-icon.png", "description": "Private and small-group tours in Cairo, Giza, Alexandria and beyond with a local guide. Tours in English, German and Arabic.", "telephone": "+201068635116", "email": "egyptguide21@gmail.com", "priceRange": "$45 - $900", "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG"}, "areaServed": ["Cairo", "Giza", "Alexandria", "Egypt"], "knowsLanguage": ["en", "de", "ar"], "sameAs": ["https://www.instagram.com/egypt_guides/"]}</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -244,10 +244,12 @@ details.credits ul{margin:8px 0 0;padding-inline-start:18px}
     <span class="eyebrow" data-i18n="eyebrow">Local guide · Cairo, Egypt</span>
     <h1 data-i18n="h1">See Egypt the way locals do.</h1>
     <p class="lead" data-i18n="lead">Private and small-group experiences in Cairo, from walking tours to Nile kayaking and horseback rides to the pyramids. Clear plans, honest timing, and a guide who lives here.</p>
+    <p data-i18n="hero_rating" style="margin-top:12px;font-weight:700;color:#ffe9a8">★ 4.5/5 from our guests' reviews on SimSem</p>
     <div class="cta">
       <a class="btn primary" href="#request" data-i18n="cta1">Contact me</a>
       <a class="btn ghost" href="#programs" data-i18n="cta3">See trips and programmes</a>
     </div>
+    <p data-i18n="price_model" style="margin-top:16px;font-size:.95rem;color:#f2f7f5">Private tours: one price for your whole group (up to 4 people) · Hosted experiences: priced per person</p>
   </div>
 </div>
 
@@ -339,8 +341,11 @@ details.credits ul{margin:8px 0 0;padding-inline-start:18px}
 <section id="reviews" style="padding-top:10px">
   <div class="wrap">
     <div class="sec-head"><h2 data-i18n="rev_h">Guest reviews</h2></div>
-    <div class="faq" id="revList"></div>
-    <p id="revEmpty" data-i18n="rev_empty" style="color:#555">Real guest reviews will appear here.</p>
+    <div class="faq" id="revList">
+      <div class="faq-item"><p>★★★★ The communal Iftar was one of the most memorable meals of my life — not just the food, but the sense of community and generosity around it.</p><strong>RenyF Abdullah</strong></div>
+      <div class="faq-item"><p>★★★★★ It was a beautiful experience, recommended 😊</p><strong>Lucrezia Fuoco</strong></div>
+    </div>
+    <p id="revEmpty" data-i18n="rev_empty" style="color:#555;display:none">Real guest reviews will appear here.</p>
   </div>
 </section>
 
@@ -1760,6 +1765,9 @@ var lang = "en", picked = {}, cnt = {adults:2, children:0, infants:0};
 var $ = function(s){return document.querySelector(s)};
 Object.assign(I18N.en,{priv:"Privacy notice"});Object.assign(I18N.de,{priv:"Datenschutz"});Object.assign(I18N.ar,{priv:"سياسة الخصوصية"});
 Object.assign(I18N.en,{rev_h:"Guest reviews",rev_empty:"Real guest reviews will appear here."});
+Object.assign(I18N.en,{hero_rating:"★ 4.5/5 from our guests' reviews on SimSem",price_model:"Private tours: one price for your whole group (up to 4 people) · Hosted experiences: priced per person"});
+Object.assign(I18N.de,{hero_rating:"★ 4.5/5 aus den Bewertungen unserer Gäste auf SimSem",price_model:"Privattouren: ein Preis für Ihre ganze Gruppe (bis 4 Personen) · Erlebnisse: Preis pro Person"});
+Object.assign(I18N.ar,{hero_rating:"★ 4.5/5 من تقييمات ضيوفنا على SimSem",price_model:"الرحلات الخاصة: سعر واحد لمجموعتك كلها (حتى ٤ أفراد) · التجارب: السعر للفرد"});
 Object.assign(I18N.de,{rev_h:"Gästebewertungen",rev_empty:"Echte Gästebewertungen erscheinen hier."});
 Object.assign(I18N.ar,{rev_h:"آراء الضيوف",rev_empty:"آراء الضيوف الحقيقية هتظهر هنا."});
 Object.assign(I18N.en,{sg_h:"Smaller group? There is a discount",sg_p:"If your group is smaller than the group size, there is a discount to support travelers. Message me on WhatsApp with your group size."});
