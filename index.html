@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Giza Pyramids">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f4c52">
+<meta name="theme-color" content="#0B4F5A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -34,8 +34,8 @@
 <style>
 :root{
   --bg:#f3f6f4; --surface:#ffffff; --ink:#0f2f33; --muted:#52696b;
-  --nile:#0f4c52; --sun:#e2a21f; --lapis:#1f4f8f; --line:#d9e2de;
-  --util-bg:#0f4c52; --util-ink:#dff1ee; --chip-line:rgba(255,255,255,.4); --chip-on-bg:#fff; --chip-on-ink:#0f4c52;
+  --nile:#0B4F5A; --sun:#C29A3B; --lapis:#1f4f8f; --line:#d9e2de;
+  --util-bg:#0B4F5A; --util-ink:#dff1ee; --chip-line:rgba(255,255,255,.4); --chip-on-bg:#fff; --chip-on-ink:#0B4F5A;
   --font-display:'Fraunces','Cairo',Georgia,serif; --font-body:'Manrope','Cairo',system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -62,6 +62,8 @@ header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg
 .nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:14px}
 .brand{font-family:var(--font-display);font-weight:800;font-size:1.35rem;text-decoration:none;letter-spacing:.2px}
 .brand span{color:var(--sun)}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand img{height:52px;width:auto}
 .nav-links{display:flex;gap:16px;flex-wrap:wrap}
 .nav-links a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--muted)}
 .nav-links a:hover{color:var(--ink)}
@@ -69,7 +71,7 @@ header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg
 @media(max-width:760px){.hide-s{display:none}}
 
 /* hero with photo */
-.hero{position:relative;overflow:hidden;color:#fff;background:#0f4c52}
+.hero{position:relative;overflow:hidden;color:#fff;background:#0B4F5A}
 .hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,32,36,.55) 0%,rgba(8,32,36,.35) 45%,rgba(8,32,36,.78) 100%)}
 .hero .wrap{position:relative;z-index:2;padding-top:88px;padding-bottom:120px;max-width:820px;text-align:start}
@@ -224,7 +226,7 @@ details.credits ul{margin:8px 0 0;padding-inline-start:18px}
 
 <header class="top">
   <div class="wrap nav">
-    <a class="brand" href="#top">egypt<span>guide</span></a>
+    <a class="brand" href="#top"><img src="/logo.svg" alt="Egypt Guides logo" width="74" height="52">egypt<span>guide</span></a>
     <nav class="nav-links" aria-label="Main">
       <a href="#experiences" data-i18n="nav_ex" class="hide-s">Experiences</a>
       <a href="#more" data-i18n="nav_day" class="hide-s">Day tours</a>
