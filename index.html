@@ -251,6 +251,7 @@ input,select,textarea{font-size:16px}
       <a href="#experiences" data-i18n="nav_ex" class="hide-s">Experiences</a>
       <a href="#more" data-i18n="nav_day" class="hide-s">Day tours</a>
       <a href="#programs" data-i18n="nav_prog" class="hide-s">Programmes</a>
+      <a href="#transport" data-i18n="nav_trans" class="hide-s">Transport</a>
       <a href="#faq" data-i18n="nav_faq" class="hide-s">FAQ</a>
       <a href="travel-tips/street-smarts.html" data-i18n="nav_tips" class="hide-s">Travel tips</a>
       <a href="#request" data-i18n="nav_req" class="tailor">Tailor-made trip</a>
@@ -359,6 +360,20 @@ input,select,textarea{font-size:16px}
     </div>
   </div>
 </section>
+
+<section id="transport" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker" data-i18n="tr_kick">Transportation</span><h2 data-i18n="tr_h">Private transport across Cairo and Egypt</h2><p data-i18n="tr_p">Air-conditioned private cars and vans with a driver — booked on their own or as part of any trip. The price is fixed and agreed before you travel, with no surprises on the day.</p></div>
+    <div class="why-grid">
+      <div class="why-item"><div class="num">01</div><h3 data-i18n="tr1t">Airport pickup &amp; drop-off</h3><p data-i18n="tr1p">Cairo International Airport pickups at any hour. Your driver waits at arrivals with a name sign and takes you straight to your hotel.</p></div>
+      <div class="why-item"><div class="num">02</div><h3 data-i18n="tr2t">Car with driver, by the day</h3><p data-i18n="tr2p">Your own car and driver for the day: your route, your pace, and the driver waits for you at every stop.</p></div>
+      <div class="why-item"><div class="num">03</div><h3 data-i18n="tr3t">Intercity transfers</h3><p data-i18n="tr3p">Door-to-door transfers to Alexandria, Fayoum, Ain Sokhna, the North Coast and beyond — no stations, no changes.</p></div>
+      <div class="why-item"><div class="num">04</div><h3 data-i18n="tr4t">Vans for groups</h3><p data-i18n="tr4p">Larger vans and minibuses for groups, families and events, with the same fixed price agreed in advance.</p></div>
+    </div>
+    <p style="margin-top:16px"><a class="btn" href="https://wa.me/201068635116" target="_blank" rel="noopener" data-i18n="tr_b">Ask for a transport quote</a></p>
+  </div>
+</section>
+
 
 <section id="reviews" style="padding-top:10px">
   <div class="wrap">
@@ -1636,12 +1651,10 @@ var SIMSEM = [
   {t:"Horseback Ride to Giza's Pyramids: A Desert Adventure",ta:"ركوب الخيل عند أهرامات الجيزة: مغامرة صحراوية",td:"Ausritt zu den Pyramiden von Gizeh: Ein Wüstenabenteuer",dur:{en:"2 hours",ar:"ساعتان",de:"2 Stunden"},p:45,
    img:"images/12-23-horse-pyramids.webp",hue:["#e2a21f","#0f4c52"]},
   {t:"Nile Boat Trip at Qanatar",ta:"رحلة مركب في النيل بالقناطر الخيرية",td:"Bootsfahrt auf dem Nil in Qanatar",dur:{en:"2.5 hours",ar:"ساعتين ونص",de:"2,5 Stunden"},p:40,
-   img:"https://commons.wikimedia.org/wiki/Special:FilePath/El-Qanater_Waterfalls.jpg?width=1600",hue:["#1f6aa5","#3f7d5d"]},
-  {t:"Daher on foot: Cairo's forgotten neighbourhood and Sakakini Palace",ta:"الدهر على قدميك: حي القاهرة المنسي وقصر السكاكيني",td:"Daher zu Fuß: Kairos vergessenes Viertel und der Sakakini-Palast",dur:{en:"3 hours",ar:"٣ ساعات",de:"3 Stunden"},p:35,
-   img:"images/daher/7-07.webp",hue:["#8a6414","#0f4c52"]}
+   img:"https://commons.wikimedia.org/wiki/Special:FilePath/El-Qanater_Waterfalls.jpg?width=1600",hue:["#1f6aa5","#3f7d5d"]}
 ];
 
-var EXSLUG = ["ex-heliopolis","ex-zamalek","ex-islamic-cairo","ex-kayak","ex-horse-pyramids","ex-qanater","ex-daher"];
+var EXSLUG = ["ex-heliopolis","ex-zamalek","ex-islamic-cairo","ex-kayak","ex-horse-pyramids","ex-qanater"];
 
 
 var FAQ = {
@@ -1790,6 +1803,8 @@ var CREDITS = [
 var lang = "en", picked = {}, cnt = {adults:2, children:0, infants:0};
 var $ = function(s){return document.querySelector(s)};
 Object.assign(I18N.en,{priv:"Privacy notice"});Object.assign(I18N.de,{priv:"Datenschutz"});Object.assign(I18N.ar,{priv:"سياسة الخصوصية"});
+Object.assign(I18N.de,{nav_trans:"Transport",tr_kick:"Transport",tr_h:"Privater Transport in Kairo und ganz Ägypten",tr_p:"Klimatisierte Privatautos und Vans mit Fahrer — einzeln buchbar oder als Teil jeder Reise. Der Preis wird vor der Reise fest vereinbart, ohne Überraschungen am Tag selbst.",tr1t:"Flughafen-Abholung & -Transfer",tr1p:"Abholung am Flughafen Kairo zu jeder Uhrzeit. Ihr Fahrer wartet an der Ankunft mit einem Namensschild und bringt Sie direkt zum Hotel.",tr2t:"Auto mit Fahrer für den Tag",tr2p:"Ihr eigenes Auto mit Fahrer für den Tag: Ihre Route, Ihr Tempo, und der Fahrer wartet an jedem Stopp auf Sie.",tr3t:"Transfers zwischen Städten",tr3p:"Tür-zu-Tür-Transfers nach Alexandria, Fayoum, Ain Sokhna, an die Nordküste und weiter — ohne Bahnhöfe und ohne Umsteigen.",tr4t:"Vans für Gruppen",tr4p:"Größere Vans und Minibusse für Gruppen, Familien und Veranstaltungen, zum gleichen vorab vereinbarten Festpreis.",tr_b:"Transport-Angebot anfragen"});
+Object.assign(I18N.en,{nav_trans:"Transport",tr_kick:"Transportation",tr_h:"Private transport across Cairo and Egypt",tr_p:"Air-conditioned private cars and vans with a driver — booked on their own or as part of any trip. The price is fixed and agreed before you travel, with no surprises on the day.",tr1t:"Airport pickup & drop-off",tr1p:"Cairo International Airport pickups at any hour. Your driver waits at arrivals with a name sign and takes you straight to your hotel.",tr2t:"Car with driver, by the day",tr2p:"Your own car and driver for the day: your route, your pace, and the driver waits for you at every stop.",tr3t:"Intercity transfers",tr3p:"Door-to-door transfers to Alexandria, Fayoum, Ain Sokhna, the North Coast and beyond — no stations, no changes.",tr4t:"Vans for groups",tr4p:"Larger vans and minibuses for groups, families and events, with the same fixed price agreed in advance.",tr_b:"Ask for a transport quote"});
 Object.assign(I18N.en,{rev_h:"Guest reviews",rev_empty:"Real guest reviews will appear here."});
 Object.assign(I18N.en,{hero_rating:"★ 4.5/5 from our guests' reviews on SimSem",price_model:"Private tours: one price for your whole group (up to 4 people) · Hosted experiences: priced per person"});
 Object.assign(I18N.de,{hero_rating:"★ 4.5/5 aus den Bewertungen unserer Gäste auf SimSem",price_model:"Privattouren: ein Preis für Ihre ganze Gruppe (bis 4 Personen) · Erlebnisse: Preis pro Person"});
@@ -1935,4 +1950,4 @@ applyLang();
 <button id="toTop" class="scrollnav" type="button" aria-label="Back to top">↑</button>
 <button id="toBottom" class="scrollnav" type="button" aria-label="Skip to bottom">↓</button>
 </body>
-  </html>
+</html>
