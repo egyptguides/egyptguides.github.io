@@ -109,6 +109,9 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
   .wrap{padding:0 16px}
   .hero-img{border-radius:14px;margin:16px 0 6px}
 }
+.xfer{margin-top:6px}
+.xfer-cta{margin:2px 0 28px}
+.xfer-cta a{color:var(--lapis);font-weight:700;text-decoration:none;border-bottom:2px solid var(--sun);padding-bottom:1px}
 </style>
 </head>
 <body>
@@ -133,6 +136,18 @@ var UI = {"back": {"en": "Back to all trips", "ar": "ارجع لكل الرحل�
 var lang = "en";
 function U(k){ return UI[k][lang] || UI[k].en; }
 Object.assign(UI,{guide_h:{en:"About Egypt Guide",ar:"عن Egypt Guide",de:"Über Egypt Guide"},guide_p:{en:"This trip is run by Egypt Guide, a specialised tour company: licensed professional guides, private transport with a driver, and translation and interpreting along the way — one team for the whole trip.",ar:"الرحلة دي بتنفذها Egypt Guide، شركة سياحية متخصصة: مرشدون مرخصون ومحترفون، ونقل خاص بسواق، وترجمة ومصاحبة لغوية طول الطريق — فريق واحد للرحلة كلها.",de:"Diese Tour wird von Egypt Guide durchgeführt, einem spezialisierten Tour-Unternehmen: lizenzierte, professionelle Reiseleiter, privater Transport mit Fahrer und Übersetzung und Dolmetschen unterwegs — ein Team für die ganze Tour."}});
+var TRUI = {"alt": {"en": "Egypt Guide private car on a Nile bridge in Cairo at dusk", "ar": "عربية إيجيبت جايدز على كوبري على النيل في القاهرة وقت الغروب", "de": "Privatwagen von Egypt Guide auf einer Nilbrücke in Kairo in der Abenddämmerung"}, "h": {"en": "Private transport across Cairo and Egypt", "ar": "مواصلات خاصة في القاهرة وكل مصر", "de": "Privater Transport in Kairo und ganz Ägypten"}, "p": {"en": "Air-conditioned private cars and vans with a driver — booked on their own or as part of any trip. The price is fixed and agreed before you travel, with no surprises on the day.", "ar": "عربيات وڤانات خاصة مكيفة بسواق — تتحجز لوحدها أو كجزء من أي رحلة. السعر ثابت ومتفق عليه قبل السفر، من غير مفاجآت يوم الرحلة.", "de": "Klimatisierte Privatautos und Vans mit Fahrer — einzeln buchbar oder als Teil jeder Reise. Der Preis wird vor der Reise fest vereinbart, ohne Überraschungen am Tag selbst."}, "t1": {"en": "Airport pickup & drop-off", "ar": "استقبال وتوصيل للمطار", "de": "Flughafen-Abholung & -Transfer"}, "p1": {"en": "Cairo International Airport pickups at any hour. Your driver waits at arrivals with a name sign and takes you straight to your hotel.", "ar": "استقبال في مطار القاهرة الدولي في أي وقت. السواق يستناك في صالة الوصول بلافتة باسمك ويوصلك لحد الفندق.", "de": "Abholung am Flughafen Kairo zu jeder Uhrzeit. Ihr Fahrer wartet an der Ankunft mit einem Namensschild und bringt Sie direkt zum Hotel."}, "t2": {"en": "Car with driver, by the day", "ar": "عربية بسواق طول اليوم", "de": "Auto mit Fahrer für den Tag"}, "p2": {"en": "Your own car and driver for the day: your route, your pace, and the driver waits for you at every stop.", "ar": "عربيتك وسواقك طول اليوم: خط سيرك ووقتك على مزاجك، والسواق يستناك عند كل محطة.", "de": "Ihr eigenes Auto mit Fahrer für den Tag: Ihre Route, Ihr Tempo, und der Fahrer wartet an jedem Stopp auf Sie."}, "t3": {"en": "Intercity transfers", "ar": "تنقلات بين المحافظات", "de": "Transfers zwischen Städten"}, "p3": {"en": "Door-to-door transfers to Alexandria, Fayoum, Ain Sokhna, the North Coast and beyond — no stations, no changes.", "ar": "توصيل من الباب للباب لإسكندرية والفيوم والعين السخنة والساحل الشمالي وغيرها — من غير محطات ولا تبديل.", "de": "Tür-zu-Tür-Transfers nach Alexandria, Fayoum, Ain Sokhna, an die Nordküste und weiter — ohne Bahnhöfe und ohne Umsteigen."}, "t4": {"en": "Vans for groups", "ar": "ڤانات للمجموعات", "de": "Vans für Gruppen"}, "p4": {"en": "Larger vans and minibuses for groups, families and events, with the same fixed price agreed in advance.", "ar": "ڤانات وميني باص للمجموعات والعائلات والمناسبات، بنفس السعر الثابت المتفق عليه مقدمًا.", "de": "Größere Vans und Minibusse für Gruppen, Familien und Veranstaltungen, zum gleichen vorab vereinbarten Festpreis."}, "b": {"en": "Ask for a transport quote", "ar": "اطلب سعر للمواصلات", "de": "Transport-Angebot anfragen"}};
+function transportHtml(){
+  var px = location.pathname.indexOf("/trips/")>=0 ? "../" : "";
+  var rows = [[TRUI.t1,TRUI.p1],[TRUI.t2,TRUI.p2],[TRUI.t3,TRUI.p3],[TRUI.t4,TRUI.p4]];
+  return '<section class="xfer">'+
+    '<h2>'+TRUI.h[lang]+'</h2>'+
+    '<p class="route-note">'+TRUI.p[lang]+'</p>'+
+    '<div class="hero-img"><img src="'+px+'images/transport-nile.svg" alt="'+esc(TRUI.alt[lang])+'" loading="lazy"></div>'+
+    '<ol class="route">'+rows.map(function(r){ return '<li><strong>'+r[0][lang]+'</strong> — '+r[1][lang]+'</li>'; }).join("")+'</ol>'+
+    '<p class="xfer-cta"><a href="https://wa.me/201068635116" target="_blank" rel="noopener">'+TRUI.b[lang]+'</a></p>'+
+    '</section>';
+}
 function getTrip(){
   var id = new URLSearchParams(location.search).get("id") || "";
   for (var i=0;i<TRIPS.length;i++) if (TRIPS[i].id===id) return TRIPS[i];
@@ -221,6 +236,7 @@ function render(){
     (t.book ? '<h2>'+U("book_h")+'</h2><p class="route-note" style="max-width:70ch">'+t.book[lang]+'</p>' : '')+
     '<h2>'+U("guide_h")+'</h2><p class="route-note" style="max-width:62ch">'+U("guide_p")+'</p>'+
     faq+
+    transportHtml()+
     '<div id="tripReviews"></div>'+
     '<a class="cta" href="'+wa+'" target="_blank" rel="noopener">'+U("cta")+'</a>'+
     '<p class="route-note ig-follow"><a href="https://www.instagram.com/egypt_guides/" target="_blank" rel="noopener">'+U("ig_follow")+'</a></p>' + '<a class="sticky-cta" href="'+wa+'" target="_blank" rel="noopener">'+U("cta")+'</a>';
