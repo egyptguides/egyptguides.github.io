@@ -1636,10 +1636,12 @@ var SIMSEM = [
   {t:"Horseback Ride to Giza's Pyramids: A Desert Adventure",ta:"ركوب الخيل عند أهرامات الجيزة: مغامرة صحراوية",td:"Ausritt zu den Pyramiden von Gizeh: Ein Wüstenabenteuer",dur:{en:"2 hours",ar:"ساعتان",de:"2 Stunden"},p:45,
    img:"images/12-23-horse-pyramids.webp",hue:["#e2a21f","#0f4c52"]},
   {t:"Nile Boat Trip at Qanatar",ta:"رحلة مركب في النيل بالقناطر الخيرية",td:"Bootsfahrt auf dem Nil in Qanatar",dur:{en:"2.5 hours",ar:"ساعتين ونص",de:"2,5 Stunden"},p:40,
-   img:"https://commons.wikimedia.org/wiki/Special:FilePath/El-Qanater_Waterfalls.jpg?width=1600",hue:["#1f6aa5","#3f7d5d"]}
+   img:"https://commons.wikimedia.org/wiki/Special:FilePath/El-Qanater_Waterfalls.jpg?width=1600",hue:["#1f6aa5","#3f7d5d"]},
+  {t:"Daher on foot: Cairo's forgotten neighbourhood and Sakakini Palace",ta:"الدهر على قدميك: حي القاهرة المنسي وقصر السكاكيني",td:"Daher zu Fuß: Kairos vergessenes Viertel und der Sakakini-Palast",dur:{en:"3 hours",ar:"٣ ساعات",de:"3 Stunden"},p:35,
+   img:"images/daher/7-07.webp",hue:["#8a6414","#0f4c52"]}
 ];
 
-var EXSLUG = ["ex-heliopolis","ex-zamalek","ex-islamic-cairo","ex-kayak","ex-horse-pyramids","ex-qanater"];
+var EXSLUG = ["ex-heliopolis","ex-zamalek","ex-islamic-cairo","ex-kayak","ex-horse-pyramids","ex-qanater","ex-daher"];
 
 
 var FAQ = {
@@ -1827,7 +1829,7 @@ function card(t){
   return '<article class="card"><div class="art">'+media+'</div><div class="body"><h3>'+t.t[lang]+'</h3>'+
     '<div class="meta"><span class="pill">'+t.dur[lang]+'</span><span class="pill alt">'+t.loc[lang]+'</span></div>'+
     '<p>'+t.d[lang]+'</p>'+
-    '<a class="route-link" href="trips/'+t.id+'.html'">'+L("route_b")+'</a>'+
+    '<a class="route-link" href="trips/'+t.id+'.html">'+L("route_b")+'</a>'+
     '<div class="foot"><span class="price">'+(t.p?(t.g?"":L("from")+" ")+"$"+t.p+' <small>'+(t.pd?L("pgd"):t.g?L("pg"):L("pp"))+'</small>':L("onreq"))+(t.ps?'<small class="pn">'+L("solo")+': $'+t.ps+' '+L("pp")+'</small>':'')+(t.pn?'<small class="pn">'+t.pn[lang]+'</small>':'')+'</span><button class="pick" type="button" aria-pressed="'+on+'" data-id="'+t.id+'">'+(on?L("picked"):L("pick"))+'</button></div></div></article>';
 }
 function programCard(p){
@@ -1835,7 +1837,7 @@ function programCard(p){
   return '<article class="program"><div class="art"><img src="'+p.img+'" alt="'+p.t[lang]+'" loading="lazy"><span class="days">'+p.days[lang]+'</span></div><div class="body"><h3>'+p.t[lang]+'</h3>'+
     '<p>'+p.d[lang]+'</p>'+
     (p.plan[lang].length?'<ol class="plan">'+p.plan[lang].map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>':'')+
-    '<a class="route-link" href="trips/'+p.id+'.html'">'+L("route_b")+'</a><div class="foot"><span class="price">$'+p.p+' <small>'+L("pg")+'</small>'+(p.ps?'<small class="pn">'+L("solo")+': $'+p.ps+' '+L("pp")+'</small>':'')+'</span><button class="pick" type="button" aria-pressed="'+on+'" data-id="'+p.id+'">'+(on?L("picked"):L("pick"))+'</button></div></div></article>';
+    '<a class="route-link" href="trips/'+p.id+'.html">'+L("route_b")+'</a><div class="foot"><span class="price">$'+p.p+' <small>'+L("pg")+'</small>'+(p.ps?'<small class="pn">'+L("solo")+': $'+p.ps+' '+L("pp")+'</small>':'')+'</span><button class="pick" type="button" aria-pressed="'+on+'" data-id="'+p.id+'">'+(on?L("picked"):L("pick"))+'</button></div></div></article>';
 }
 function renderAll(){
   $("#seeStrip").innerHTML = SEE.map(function(s){
@@ -1848,7 +1850,7 @@ function renderAll(){
   }).join("");
   $("#progGrid").innerHTML = PROGRAMS.map(programCard).join("");
   $("#exGrid").innerHTML = SIMSEM.map(function(x,i){
-    return '<article class="card"><div class="art"><img src="'+x.img+'" alt="'+x.t+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="body"><h3>'+(lang==="ar"&&x.ta?x.ta:lang==="de"&&x.td?x.td:x.t)+'</h3><div class="meta"><span class="pill">'+x.dur[lang]+'</span><span class="pill alt">'+L("cairo")+'</span></div><a class="route-link" href="trips/'+EXSLUG[i]+'.html'">'+L("route_b")+'</a><div class="foot"><span class="price">'+L("from")+' $'+x.p+' <small>'+L("pp")+'</small></span><button class="pick" type="button" aria-pressed="'+(!!picked["s"+i])+'" data-id="s'+i+'">'+(picked["s"+i]?L("picked"):L("pick"))+'</button></div></div></article>';
+    return '<article class="card"><div class="art"><img src="'+x.img+'" alt="'+x.t+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="body"><h3>'+(lang==="ar"&&x.ta?x.ta:lang==="de"&&x.td?x.td:x.t)+'</h3><div class="meta"><span class="pill">'+x.dur[lang]+'</span><span class="pill alt">'+L("cairo")+'</span></div><a class="route-link" href="trips/'+EXSLUG[i]+'.html">'+L("route_b")+'</a><div class="foot"><span class="price">'+L("from")+' $'+x.p+' <small>'+L("pp")+'</small></span><button class="pick" type="button" aria-pressed="'+(!!picked["s"+i])+'" data-id="s'+i+'">'+(picked["s"+i]?L("picked"):L("pick"))+'</button></div></div></article>';
   }).join("");
   $("#exGrid").insertAdjacentHTML("afterbegin",'<article class="card"><div class="art"><img src="images/experiences/3-sayyida-zeinab-mulid-600.webp" alt="Mulid of Sayyida Zeinab, Cairo" loading="lazy"></div><div class="body"><h3>Cairo Photo Walk: Sayyida Zeinab Mulid</h3><div class="meta"><span class="pill">Fri 4 Dec 2026, 9:00 AM</span><span class="pill alt">Cairo</span></div><p>A photo walk through the streets of Sayyida Zeinab during the Mulid of Ali Zain al-Abidin. Led in English.</p><a class="route-link" href="experiences/sayyida-zeinab-photo-walk.html">Details</a><div class="foot"><span class="price">$50 <small>per person</small></span></div></div></article>');
   $("#faqList").innerHTML = FAQ[lang].map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("");
@@ -1933,4 +1935,4 @@ applyLang();
 <button id="toTop" class="scrollnav" type="button" aria-label="Back to top">↑</button>
 <button id="toBottom" class="scrollnav" type="button" aria-label="Skip to bottom">↓</button>
 </body>
-</html>
+  </html>
