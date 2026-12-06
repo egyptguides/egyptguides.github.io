@@ -100,7 +100,7 @@ section{padding:60px 0}
 .see span{position:relative;z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 
 /* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .card .art{height:180px;position:relative;background:linear-gradient(135deg,var(--nile),var(--lapis))}
 .card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -121,7 +121,7 @@ button.pick[aria-pressed="true"]{background:var(--nile);color:var(--bg)}
 
 .cat-h{margin:28px 0 14px;color:var(--lapis);font-size:1.3rem}
 /* programmes */
-.programs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.programs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px}
 .program{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .program .art{height:200px;position:relative}
 .program .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -205,6 +205,26 @@ details.credits ul{margin:8px 0 0;padding-inline-start:18px}
 #toBottom{bottom:18px}
 .route-link{display:inline-block;margin:2px 0 10px;padding:9px 16px;border:2px solid var(--nile);border-radius:12px;font-weight:700;color:var(--nile);text-decoration:none;background:var(--surface);font-size:14px;}
 .route-link:hover{background:var(--nile);color:var(--bg);}
+
+input,select,textarea{font-size:16px}
+@media(max-width:640px){
+  section{padding:42px 0}
+  .hero .wrap{padding-top:52px;padding-bottom:76px}
+  .hero h1{font-size:clamp(2rem,9vw,2.7rem)}
+  .hero p.lead{font-size:1.02rem}
+  .cta .btn{flex:1 1 100%;text-align:center;padding:14px 22px}
+  .tailor-band{padding:24px 20px;border-radius:18px}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .see{height:118px;padding:10px;font-size:.92rem}
+  .brand img{height:44px}
+  .brand{font-size:1.2rem}
+  .chip-btn{padding:7px 14px}
+  .ctr button{width:36px;height:36px}
+  button.pick{min-height:42px;padding:9px 16px}
+  form.panel,.preview{padding:18px 16px}
+  footer a{padding:5px 0;margin-bottom:2px}
+}
+@media(max-width:400px){.ctr button{width:32px;height:32px}.ctr .ctl{gap:2px}.ctr output{min-width:18px}}
 </style>
 <link rel="stylesheet" href="account.css">
 </head>
@@ -1807,7 +1827,7 @@ function card(t){
   return '<article class="card"><div class="art">'+media+'</div><div class="body"><h3>'+t.t[lang]+'</h3>'+
     '<div class="meta"><span class="pill">'+t.dur[lang]+'</span><span class="pill alt">'+t.loc[lang]+'</span></div>'+
     '<p>'+t.d[lang]+'</p>'+
-    '<a class="route-link" href="trip.html?id='+t.id+'">'+L("route_b")+'</a>'+
+    '<a class="route-link" href="trips/'+t.id+'.html'">'+L("route_b")+'</a>'+
     '<div class="foot"><span class="price">'+(t.p?(t.g?"":L("from")+" ")+"$"+t.p+' <small>'+(t.pd?L("pgd"):t.g?L("pg"):L("pp"))+'</small>':L("onreq"))+(t.ps?'<small class="pn">'+L("solo")+': $'+t.ps+' '+L("pp")+'</small>':'')+(t.pn?'<small class="pn">'+t.pn[lang]+'</small>':'')+'</span><button class="pick" type="button" aria-pressed="'+on+'" data-id="'+t.id+'">'+(on?L("picked"):L("pick"))+'</button></div></div></article>';
 }
 function programCard(p){
@@ -1815,7 +1835,7 @@ function programCard(p){
   return '<article class="program"><div class="art"><img src="'+p.img+'" alt="'+p.t[lang]+'" loading="lazy"><span class="days">'+p.days[lang]+'</span></div><div class="body"><h3>'+p.t[lang]+'</h3>'+
     '<p>'+p.d[lang]+'</p>'+
     (p.plan[lang].length?'<ol class="plan">'+p.plan[lang].map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>':'')+
-    '<a class="route-link" href="trip.html?id='+p.id+'">'+L("route_b")+'</a><div class="foot"><span class="price">$'+p.p+' <small>'+L("pg")+'</small>'+(p.ps?'<small class="pn">'+L("solo")+': $'+p.ps+' '+L("pp")+'</small>':'')+'</span><button class="pick" type="button" aria-pressed="'+on+'" data-id="'+p.id+'">'+(on?L("picked"):L("pick"))+'</button></div></div></article>';
+    '<a class="route-link" href="trips/'+p.id+'.html'">'+L("route_b")+'</a><div class="foot"><span class="price">$'+p.p+' <small>'+L("pg")+'</small>'+(p.ps?'<small class="pn">'+L("solo")+': $'+p.ps+' '+L("pp")+'</small>':'')+'</span><button class="pick" type="button" aria-pressed="'+on+'" data-id="'+p.id+'">'+(on?L("picked"):L("pick"))+'</button></div></div></article>';
 }
 function renderAll(){
   $("#seeStrip").innerHTML = SEE.map(function(s){
@@ -1828,7 +1848,7 @@ function renderAll(){
   }).join("");
   $("#progGrid").innerHTML = PROGRAMS.map(programCard).join("");
   $("#exGrid").innerHTML = SIMSEM.map(function(x,i){
-    return '<article class="card"><div class="art"><img src="'+x.img+'" alt="'+x.t+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="body"><h3>'+(lang==="ar"&&x.ta?x.ta:lang==="de"&&x.td?x.td:x.t)+'</h3><div class="meta"><span class="pill">'+x.dur[lang]+'</span><span class="pill alt">'+L("cairo")+'</span></div><a class="route-link" href="trip.html?id='+EXSLUG[i]+'">'+L("route_b")+'</a><div class="foot"><span class="price">'+L("from")+' $'+x.p+' <small>'+L("pp")+'</small></span><button class="pick" type="button" aria-pressed="'+(!!picked["s"+i])+'" data-id="s'+i+'">'+(picked["s"+i]?L("picked"):L("pick"))+'</button></div></div></article>';
+    return '<article class="card"><div class="art"><img src="'+x.img+'" alt="'+x.t+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="body"><h3>'+(lang==="ar"&&x.ta?x.ta:lang==="de"&&x.td?x.td:x.t)+'</h3><div class="meta"><span class="pill">'+x.dur[lang]+'</span><span class="pill alt">'+L("cairo")+'</span></div><a class="route-link" href="trips/'+EXSLUG[i]+'.html'">'+L("route_b")+'</a><div class="foot"><span class="price">'+L("from")+' $'+x.p+' <small>'+L("pp")+'</small></span><button class="pick" type="button" aria-pressed="'+(!!picked["s"+i])+'" data-id="s'+i+'">'+(picked["s"+i]?L("picked"):L("pick"))+'</button></div></div></article>';
   }).join("");
   $("#exGrid").insertAdjacentHTML("afterbegin",'<article class="card"><div class="art"><img src="images/experiences/3-sayyida-zeinab-mulid-600.webp" alt="Mulid of Sayyida Zeinab, Cairo" loading="lazy"></div><div class="body"><h3>Cairo Photo Walk: Sayyida Zeinab Mulid</h3><div class="meta"><span class="pill">Fri 4 Dec 2026, 9:00 AM</span><span class="pill alt">Cairo</span></div><p>A photo walk through the streets of Sayyida Zeinab during the Mulid of Ali Zain al-Abidin. Led in English.</p><a class="route-link" href="experiences/sayyida-zeinab-photo-walk.html">Details</a><div class="foot"><span class="price">$50 <small>per person</small></span></div></div></article>');
   $("#faqList").innerHTML = FAQ[lang].map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("");

@@ -95,6 +95,20 @@ html[dir="rtl"] .box li{padding:6px 26px 6px 0}
 .faq summary{font-weight:700;cursor:pointer}
 .faq p{color:var(--muted);font-size:15px;margin-top:6px}
 footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:13px;text-align:center}
+
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;text-align:center;background:var(--sun);color:#231a04;font-weight:800;font-size:16px;padding:15px;border-radius:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+@media(max-width:760px){.sticky-cta{display:block}body.has-cta{padding-bottom:84px}}
+.lb .pv,.lb .nx{transform:translateY(-50%)}
+@media(max-width:560px){
+  h1{font-size:26px}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:8px}
+  .lang-chip{padding:9px 18px}
+  .back{padding:10px 4px;display:inline-block}
+  .faq details{padding:14px 0}
+  .pricebox{padding:16px}
+  .wrap{padding:0 16px}
+  .hero-img{border-radius:14px;margin:16px 0 6px}
+}
 </style>
 </head>
 <body>
@@ -198,8 +212,8 @@ function render(){
     faq+
     '<div id="tripReviews"></div>'+
     '<a class="cta" href="'+wa+'" target="_blank" rel="noopener">'+U("cta")+'</a>'+
-    '<p class="route-note ig-follow"><a href="https://www.instagram.com/egypt_guides/" target="_blank" rel="noopener">'+U("ig_follow")+'</a></p>';
-  lbItems = galleryItems(t.id);
+    '<p class="route-note ig-follow"><a href="https://www.instagram.com/egypt_guides/" target="_blank" rel="noopener">'+U("ig_follow")+'</a></p>' + '<a class="sticky-cta" href="'+wa+'" target="_blank" rel="noopener">'+U("cta")+'</a>';
+  lbItems = galleryItems(t.id); if(document.body) document.body.classList.add("has-cta");
   if(window.fillReviews) fillReviews(t.id);
   app.querySelectorAll(".gallery button").forEach(function(b){ b.addEventListener("click", function(){ lbOpen(+b.dataset.n); }); });
 }
