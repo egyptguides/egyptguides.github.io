@@ -482,6 +482,7 @@ var IMG = {
   alex:"images/3-alexandria.webp",
   fayoum:"images/9-fayoum.webp",
   matareya:"https://commons.wikimedia.org/wiki/Special:FilePath/Moments%20of%20joy%20from%20Mataria.jpg?width=900",
+  "mamluk-desert":"https://commons.wikimedia.org/wiki/Special:FilePath/El%20Cairo%2C%20Qaitbey%20199%2001.jpg?width=900",
   downtown:"images/1-downtown.webp",
   "wadi-degla":"images/3-wadi-degla.webp",
   dahab:"images/5-dahab.webp",
@@ -495,7 +496,7 @@ var IMG = {
 
 var CAT = {
   pyramids:"hist", gem:"hist", saqqara:"hist", nmec:"hist", citadel:"hist",
-  coptic:"hist", muizz:"hist", manial:"hist", "cave-church":"hist",
+  coptic:"hist", muizz:"hist", "mamluk-desert":"hist", manial:"hist", "cave-church":"hist",
   food:"food", matareya:"food", downtown:"food",
   felucca:"out", "azhar-park":"out", "cairo-tower":"out", "wadi-degla":"out",
   alex:"trip", fayoum:"trip",
@@ -1634,8 +1635,75 @@ var TOURS = [
     "d": {en:"The north coast's white sand and turquoise coves, from Cleopatra's beach to Agiba.",ar:"رمال الساحل الشمالي البيضا وخلجانه الفيروزية، من شط كليوباترا لعجيبة.",de:"Der weiße Sand und die türkisen Buchten der Nordküste, von Kleopatras Strand bis Agiba."},
     "it": {en:["Drive from Cairo to Marsa Matrouh on the north coast","Cleopatra's Beach and its rock baths","The Agiba beach cove below the cliffs","Rommel Beach and the old museum area","The white-sand beaches west of town"],ar:["السفر من القاهرة لمرسى مطروح على الساحل الشمالي","شط كليوباترا وحماماتها الصخرية","خليج شط عجيبة تحت الجروف","شط رومل ومنطقة المتحف القديم","شواطئ الرمال البيضا غرب البلد"],de:["Fahrt von Kairo nach Marsa Matruh an der Nordküste","Kleopatras Strand und seine Felsenbecken","Die Agiba-Buchts unterhalb der Klippen","Der Rommel-Strand und das alte Museumsviertel","Die weißen Sandstrände westlich der Stadt"]},
     "tag": {"en": "Multi-day", "ar": "كذا يوم"}
+  },
+{
+  "id": "mamluk-desert",
+  "p": 65,
+  "kind": "more",
+  "hue": [
+    "#7a3b2e",
+    "#0b4f5a"
+  ],
+  "dur": {
+    "en": "Half day · ends at sunset",
+    "ar": "نص يوم · بتخلص مع الغروب",
+    "de": "Halbtags · endet bei Sonnenuntergang"
+  },
+  "loc": {
+    "en": "Mamluk Desert, Cairo",
+    "ar": "صحراء المماليك، القاهرة",
+    "de": "Mamlukenwüste, Kairo"
+  },
+  "t": {
+    "en": "Mamluk Desert & City of the Dead Walking Tour",
+    "ar": "جولة مشي في صحراء المماليك ومدينة الموتى",
+    "de": "Spaziergang durch die Mamlukenwüste & die Totenstadt"
+  },
+  "d": {
+    "en": "A walk through Cairo's strangest quarter, where life and death sit side by side: domes like Islamic pyramids, the Khanqah of Faraj ibn Barquq, a hand-blown glass workshop, and sunset over the Sultan Qaitbey complex. Local stories along the way — some history, some legend, always told as such. Price to be confirmed on booking.",
+    "ar": "تمشية في أغرب حتة في القاهرة، حيث الحياة والموت جنب بعض: قباب زي أهرامات العصر الإسلامي، خانقاه السلطان فرج بن برقوق، ورشة قزاز يدوي، وغروب من فوق مجموعة السلطان قايتباي. حكايات محلية في الطريق — شوية تاريخ وشوية أسطورة، وكل حكاية بتتقال على إنها حكاية. السعر يُؤكَّد عند الحجز.",
+    "de": "Ein Spaziergang durch Kairos seltsamstes Viertel, wo Leben und Tod nebeneinander liegen: Kuppeln wie islamische Pyramiden, die Khanqah des Faraj ibn Barquq, eine Glasbläser-Werkstatt und Sonnenuntergang über dem Sultan-Qaitbey-Komplex. Lokale Geschichten unterwegs — teils Geschichte, teils Legende, immer als solche erzählt. Preis wird bei der Buchung bestätigt."
+  },
+  "it": {
+    "en": [
+      "Meet at Qubbat al-Ghafir and start the walk",
+      "Prince Karkamas complex and the story of Princess Shwikar",
+      "Past the Armed Forces martyrs' cemeteries",
+      "Inside the Khanqah of Sultan Faraj ibn Barquq — one of Cairo's most peaceful interiors",
+      "Walk among the domes, the Islamic-era pyramids built to keep memory alive",
+      "Sheikh Ali al-Waqqad's house: the palace façade and gates said to have been moved from Garden City, carved with Khedive Ismail's initials, an old car said to be among the first in Egypt, and the marble basin linked to the milk-bathing tale",
+      "Through the lanes where families live inside the necropolis",
+      "Hand-blown glass workshop — watch the craft and pick a souvenir",
+      "Finale: the Sultan Qaitbey complex, jewel of Mamluk architecture, and sunset from the highest point of the quarter"
+    ],
+    "ar": [
+      "نتقابل عند قبة الغفير ونبدأ التمشية",
+      "مجموعة الأمير كركماس وقصة الأميرة شويكار",
+      "نعدي على مقابر شهداء القوات المسلحة",
+      "دخول خانقاه السلطان فرج بن برقوق — من أجمل وأهدى الأماكن من جوه في القاهرة",
+      "تمشية وسط القباب، أهرامات العصر الإسلامي لتخليد الذكرى",
+      "بيت الشيخ علي الوقاد: واجهة وبوابات القصر اللي يُقال إنها اتنقلت من جاردن سيتي وعليها حروف اسم الخديوي إسماعيل، والعربية القديمة اللي يُقال إنها من أوائل العربيات اللي دخلت مصر، وحوض المرمر المرتبط بحكاية الاستحمام في اللبن",
+      "نعدي على سكان القرافة وحياتهم جوه المقابر",
+      "ورشة قزاز يدوي — نشوف الصنعة ونشتري تذكارات",
+      "الختام: مجموعة السلطان قايتباي، درة العمارة المملوكية، والغروب من أعلى نقطة في المنطقة"
+    ],
+    "de": [
+      "Treffen an der Qubbat al-Ghafir und Start des Spaziergangs",
+      "Prinz-Karkamas-Komplex und die Geschichte von Prinzessin Shwikar",
+      "Vorbei an den Friedhöfen der Gefallenen der Streitkräfte",
+      "In der Khanqah von Sultan Faraj ibn Barquq — einer der friedlichsten Innenräume Kairos",
+      "Zwischen den Kuppeln spazieren, den islamischen Pyramiden zum Gedenken",
+      "Haus von Scheich Ali al-Waqqad: Palastfassade und Tore, die der Überlieferung nach aus Garden City hierher gebracht wurden, mit den Initialen des Khediven Ismail, ein altes Auto, das zu den ersten in Ägypten gehört haben soll, und das Marmorbecken aus der Geschichte vom Baden in Milch",
+      "Durch die Gassen, in denen Familien in der Nekropole leben",
+      "Glasbläser-Werkstatt — Handwerk ansehen und ein Souvenir aussuchen",
+      "Finale: der Sultan-Qaitbey-Komplex, Juwel der Mamlukenarchitektur, und Sonnenuntergang vom höchsten Punkt des Viertels"
+    ]
+  },
+  "tag": {
+    "en": "Hidden Cairo",
+    "ar": "القاهرة المخفية"
   }
-
+}
 ];
 
 
