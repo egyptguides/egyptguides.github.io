@@ -360,6 +360,37 @@ input,select,textarea{font-size:16px}
   </div>
 </section>
 
+<section id="team" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker" data-i18n="team_kick">Meet the team</span><h2 data-i18n="team_h">The people behind Egypt Guide</h2><p data-i18n="team_p">A small Cairo-based team — you always know who is looking after your trip.</p></div>
+    <style>
+      .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,320px));gap:18px;margin-top:16px}
+      .team-card{background:#FAF6ED;border:1px solid #e3d9c4;border-top:4px solid #C29A3B;border-radius:16px;padding:20px;text-align:center}
+      .team-card img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid #0B4F5A}
+      .team-card h3{margin:14px 0 2px;color:#0B4F5A}
+      .team-role{color:#C29A3B;font-weight:700;font-size:.92em;margin:0 0 10px}
+      .team-card p{margin:0;font-size:.95em;line-height:1.55}
+      .team-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;border-style:dashed;min-height:280px}
+      .team-soon .team-avatar{width:150px;height:150px;border-radius:50%;border:3px dashed #C29A3B;display:flex;align-items:center;justify-content:center;font-size:52px;color:#0B4F5A;background:#fff}
+      @media (max-width:560px){.team-grid{grid-template-columns:1fr}.team-card img,.team-soon .team-avatar{width:128px;height:128px}}
+    </style>
+    <div class="team-grid">
+      <article class="team-card">
+        <img src="images/team-abdulrahman.svg" alt="Abdulrahman, founder and local guide of Egypt Guide" loading="lazy" width="150" height="150">
+        <h3>Abdulrahman</h3>
+        <p class="team-role" data-i18n="team1_role">Founder &amp; Local Guide</p>
+        <p data-i18n="team1_p">Founder of Egypt Guide. I plan and lead private tours in Cairo, Giza and Alexandria — and I am your one point of contact before, during and after the trip. I guide in English and German (B2.1) as well as Arabic.</p>
+      </article>
+      <article class="team-card team-soon">
+        <div class="team-avatar" aria-hidden="true">+</div>
+        <h3 data-i18n="team2_h">Joining soon</h3>
+        <p class="team-role" data-i18n="team2_role">Team member</p>
+        <p data-i18n="team2_p">A new face is joining the Egypt Guide team soon. Watch this space.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="transport" style="padding-top:10px">
   <div class="wrap">
     <div class="sec-head"><span class="kicker" data-i18n="tr_kick">Transportation</span><h2 data-i18n="tr_h">Private transport across Cairo and Egypt</h2><p data-i18n="tr_p">Air-conditioned private cars and vans with a driver — booked on their own or as part of any trip. The price is fixed and agreed before you travel, with no surprises on the day.</p></div>
@@ -1798,6 +1829,9 @@ var CREDITS = [
   {t:"Among the rocks, Wadi Degla Protectorate, Egypt", by:"Basssant Meligy", lic:"CC BY-SA 4.0", u:"https://commons.wikimedia.org/wiki/File:Among_the_rocks,_Wadi_Degla_Protectorate,_Egypt.jpg"}
 ];
 
+Object.assign(I18N.en,{team_kick:"Meet the team",team_h:"The people behind Egypt Guide",team_p:"A small Cairo-based team — you always know who is looking after your trip.",team1_role:"Founder & Local Guide",team1_p:"Founder of Egypt Guide. I plan and lead private tours in Cairo, Giza and Alexandria — and I am your one point of contact before, during and after the trip. I guide in English and German (B2.1) as well as Arabic.",team2_h:"Joining soon",team2_role:"Team member",team2_p:"A new face is joining the Egypt Guide team soon. Watch this space."});
+Object.assign(I18N.de,{team_kick:"Unser Team",team_h:"Die Menschen hinter Egypt Guide",team_p:"Ein kleines Team in Kairo — Sie wissen immer, wer sich um Ihre Reise kümmert.",team1_role:"Gründer & lokaler Reiseleiter",team1_p:"Gründer von Egypt Guide. Ich plane und leite private Touren in Kairo, Gizeh und Alexandria — und bin Ihr einziger Ansprechpartner vor, während und nach der Reise. Ich führe auf Englisch und Deutsch (B2.1) sowie Arabisch.",team2_h:"Kommt bald dazu",team2_role:"Teammitglied",team2_p:"Ein neues Gesicht verstärkt bald das Egypt-Guide-Team. Bleiben Sie dran."});
+Object.assign(I18N.ar,{team_kick:"اتعرف على الفريق",team_h:"الناس اللي ورا Egypt Guide",team_p:"فريق صغير مقره القاهرة — دايمًا هتعرف مين مسؤول عن رحلتك.",team1_role:"المؤسس ومرشد محلي",team1_p:"مؤسس Egypt Guide. بخطط وبقود جولات خاصة في القاهرة والجيزة وإسكندرية — وأنا نقطة التواصل الوحيدة معاك قبل الرحلة وخلالها وبعدها. برشد بالإنجليزي والألماني (B2.1) وكمان بالعربي.",team2_h:"هينضم قريبًا",team2_role:"عضو في الفريق",team2_p:"وجه جديد هينضم لفريق Egypt Guide قريبًا. تابع المكان ده."});
 var lang = "en", picked = {}, cnt = {adults:2, children:0, infants:0};
 var $ = function(s){return document.querySelector(s)};
 Object.assign(I18N.en,{priv:"Privacy notice"});Object.assign(I18N.de,{priv:"Datenschutz"});Object.assign(I18N.ar,{priv:"سياسة الخصوصية"});
