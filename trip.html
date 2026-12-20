@@ -167,12 +167,13 @@ function photoGalleryHtml(t){ var items = photoItems(t); if(!items.length) retur
     return '<figure><button type="button" data-n="'+n+'" aria-label="'+esc(t.t[lang])+'"><img loading="lazy" decoding="async" src="'+p.thumb+'" alt="'+esc(t.t[lang])+'"></button><figcaption>'+creditHtml(p)+'</figcaption></figure>';
   }).join("")+'</div>'; }
 function galleryItems(id){
-  var G = window.EG_GALLERY; if(!G || !G.T[id]) return [];
-  return G.T[id].map(function(i){
+  var G = window.EG_GALLERY; var local=(window.EG_SIMSEM&&window.EG_SIMSEM[id]||[]).map(function(p){var u=(location.pathname.indexOf("/trips/")>=0?"../":"")+p;return{thumb:u,big:u,page:"#",by:"Egypt Guide",lic:"",name:"Egypt Guide photo"};});
+  if(!G || !G.T[id]) return local;
+  return local.concat(G.T[id].map(function(i){
     var u = G.U[i], f = u[0];
     return { thumb:"https://commons.wikimedia.org/wiki/Special:FilePath/"+f+"?width=640", big:"https://commons.wikimedia.org/wiki/Special:FilePath/"+f+"?width=1600",
              page:"https://commons.wikimedia.org/wiki/File:"+f, by:G.A[u[1]], lic:G.L[u[2]], name:decodeURIComponent(f.replace(/\.[A-Za-z]+$/,"")) };
-  });
+  }));
 }
 function creditHtml(p){ if(p.cap) return esc(p.cap); return U("photo")+': <a href="'+p.page+'" target="_blank" rel="noopener">'+esc(p.by)+'</a>, '+esc(p.lic)+' \u00b7 Wikimedia Commons'; }
 function galleryHtml(id, title, off){
