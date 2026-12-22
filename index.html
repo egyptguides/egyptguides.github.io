@@ -292,6 +292,11 @@ input,select,textarea{font-size:16px}
   </div>
 </section>
 
+<section style="padding:18px 0 0"><div class="wrap" style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn outline eg-filter" data-eg-filter="all" type="button">All trips &amp; programmes</button>
+<button class="btn outline eg-filter" data-eg-filter="experiences" type="button">My / Local Experiences</button>
+<button class="btn outline eg-filter" data-eg-filter="programs" type="button">Programmes</button>
+</div></section>
 <section id="experiences" style="padding-top:26px">
   <div class="wrap">
     <div class="sec-head"><span class="kicker" data-i18n="kick_book">Bookable online</span><h2 data-i18n="ex_h">My experiences</h2><p data-i18n="ex_p">Local experiences I host in Cairo. Add any one to your request and I confirm the details with you.</p></div>
@@ -1918,18 +1923,18 @@ function art(h){
 }
 
 TOURS.push(
-{id:"aswan",t:{en:"Aswan and the Nubian Village",ar:"أسوان والقرية النوبية",de:"Assuan und das nubische Dorf"},d:{en:"Sail the Nile around Aswan islands and visit the colourful Nubian village.",ar:"إبحار في النيل حوالين جزر أسوان وزيارة القرية النوبية الملونة.",de:"Segeln auf dem Nil rund um Assuans Inseln und Besuch des nubischen Dorfs."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Aswan",ar:"أسوان",de:"Assuan"},img:"images/transport-nile.svg"},
-{id:"hurghada",t:{en:"Hurghada and the Red Sea",ar:"الغردقة والبحر الأحمر",de:"Hurghada und das Rote Meer"},d:{en:"Red Sea days: sea, reefs and boat time arranged around you.",ar:"أيام على البحر الأحمر متظبطة على اللي عايزه.",de:"Tage am Roten Meer, abgestimmt auf Ihre Wünsche."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Hurghada",ar:"الغردقة",de:"Hurghada"},img:"images/transport-nile.svg"},
-{id:"luxor",t:{en:"Luxor and Karnak Temple",ar:"الأقصر ومعبد الكرنك",de:"Luxor und der Karnak-Tempel"},d:{en:"Karnak columns and Luxor with a local guide.",ar:"أعمدة الكرنك والأقصر مع مرشد محلي.",de:"Karnak-Säulen und Luxor mit lokalem Guide."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Luxor",ar:"الأقصر",de:"Luxor"},img:"images/transport-nile.svg"},
-{id:"port-said",t:{en:"Port Said and the Suez Canal",ar:"بورسعيد وقناة السويس",de:"Port Said und der Suezkanal"},d:{en:"Where the Mediterranean meets the Suez Canal.",ar:"حيث البحر المتوسط يقابل قناة السويس.",de:"Wo Mittelmeer und Suezkanal aufeinandertreffen."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Port Said",ar:"بورسعيد",de:"Port Said"},img:"images/transport-nile.svg"},
-{id:"sohag",t:{en:"Sohag Countryside",ar:"ريف سوهاج",de:"Landschaft von Sohag"},d:{en:"Village and countryside life away from the usual route.",ar:"حياة القرية والريف بعيد عن المسار المعتاد.",de:"Dorfleben abseits der üblichen Route."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Sohag",ar:"سوهاج",de:"Sohag"},img:"images/transport-nile.svg"},
-{id:"desert-camping",t:{en:"Desert Camping Night",ar:"ليلة تخييم في الصحرا",de:"Wüstencamping-Nacht"},d:{en:"A night camping in the desert under the stars.",ar:"ليلة تخييم في الصحرا تحت النجوم.",de:"Eine Nacht Camping in der Wüste unter den Sternen."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Egyptian desert",ar:"صحرا مصر",de:"Ägyptische Wüste"},img:"images/transport-nile.svg"},
-{id:"egyptian-museum",t:{en:"Egyptian Museum in Tahrir",ar:"المتحف المصري في التحرير",de:"Ägyptisches Museum am Tahrir"},d:{en:"The original Egyptian Museum and its treasures.",ar:"المتحف المصري الأصلي وكنوزه.",de:"Das ursprüngliche Ägyptische Museum und seine Schätze."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Cairo",ar:"القاهرة",de:"Kairo"},img:"images/transport-nile.svg"},
-{id:"cairo-palaces",t:{en:"Cairo Museums and Palaces",ar:"متاحف وقصور القاهرة",de:"Museen und Paläste von Kairo"},d:{en:"Cairo museums and historic palaces around your interests.",ar:"متاحف وقصور القاهرة حسب اهتماماتك.",de:"Kairos Museen und Paläste nach Ihren Interessen."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Cairo",ar:"القاهرة",de:"Kairo"},img:"images/transport-nile.svg"}
+{id:"aswan",t:{en:"Aswan and the Nubian Village",ar:"أسوان والقرية النوبية",de:"Assuan und das nubische Dorf"},d:{en:"Sail the Nile around Aswan islands and visit the colourful Nubian village.",ar:"إبحار في النيل حوالين جزر أسوان وزيارة القرية النوبية الملونة.",de:"Segeln auf dem Nil rund um Assuans Inseln und Besuch des nubischen Dorfs."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Aswan",ar:"أسوان",de:"Assuan"},img:"images/10-felucca-nile.webp"},
+{id:"hurghada",t:{en:"Hurghada and the Red Sea",ar:"الغردقة والبحر الأحمر",de:"Hurghada und das Rote Meer"},d:{en:"Red Sea days: sea, reefs and boat time arranged around you.",ar:"أيام على البحر الأحمر متظبطة على اللي عايزه.",de:"Tage am Roten Meer, abgestimmt auf Ihre Wünsche."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Hurghada",ar:"الغردقة",de:"Hurghada"},img:"images/6-sharm.webp"},
+{id:"luxor",t:{en:"Luxor and Karnak Temple",ar:"الأقصر ومعبد الكرنك",de:"Luxor und der Karnak-Tempel"},d:{en:"Karnak columns and Luxor with a local guide.",ar:"أعمدة الكرنك والأقصر مع مرشد محلي.",de:"Karnak-Säulen und Luxor mit lokalem Guide."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Luxor",ar:"الأقصر",de:"Luxor"},img:"images/17-saqqara.webp"},
+{id:"port-said",t:{en:"Port Said and the Suez Canal",ar:"بورسعيد وقناة السويس",de:"Port Said und der Suezkanal"},d:{en:"Where the Mediterranean meets the Suez Canal.",ar:"حيث البحر المتوسط يقابل قناة السويس.",de:"Wo Mittelmeer und Suezkanal aufeinandertreffen."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Port Said",ar:"بورسعيد",de:"Port Said"},img:"images/3-alexandria.webp"},
+{id:"sohag",t:{en:"Sohag Countryside",ar:"ريف سوهاج",de:"Landschaft von Sohag"},d:{en:"Village and countryside life away from the usual route.",ar:"حياة القرية والريف بعيد عن المسار المعتاد.",de:"Dorfleben abseits der üblichen Route."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Sohag",ar:"سوهاج",de:"Sohag"},img:"images/9-fayoum.webp"},
+{id:"desert-camping",t:{en:"Desert Camping Night",ar:"ليلة تخييم في الصحرا",de:"Wüstencamping-Nacht"},d:{en:"A night camping in the desert under the stars.",ar:"ليلة تخييم في الصحرا تحت النجوم.",de:"Eine Nacht Camping in der Wüste unter den Sternen."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Egyptian desert",ar:"صحرا مصر",de:"Ägyptische Wüste"},img:"images/9-siwa.webp"},
+{id:"egyptian-museum",t:{en:"Egyptian Museum in Tahrir",ar:"المتحف المصري في التحرير",de:"Ägyptisches Museum am Tahrir"},d:{en:"The original Egyptian Museum and its treasures.",ar:"المتحف المصري الأصلي وكنوزه.",de:"Das ursprüngliche Ägyptische Museum und seine Schätze."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Cairo",ar:"القاهرة",de:"Kairo"},img:"images/16-nmec.webp"},
+{id:"cairo-palaces",t:{en:"Cairo Museums and Palaces",ar:"متاحف وقصور القاهرة",de:"Museen und Paläste von Kairo"},d:{en:"Cairo museums and historic palaces around your interests.",ar:"متاحف وقصور القاهرة حسب اهتماماتك.",de:"Kairos Museen und Paläste nach Ihren Interessen."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Cairo",ar:"القاهرة",de:"Kairo"},img:"images/14-manial-palace.webp"}
 );
 function card(t){
   var on = !!picked[t.id];
-  var media = IMG[t.id] ? '<img src="'+IMG[t.id]+'" alt="'+t.t[lang]+'" loading="lazy">' : art(t.hue);
+  var media = (IMG[t.id]||t.img) ? '<img src="'+(IMG[t.id]||t.img)+'" alt="'+t.t[lang]+'" loading="lazy">' : art(t.hue||["#C29A3B","#0B4F5A"]);
   return '<article class="card"><div class="art">'+media+'</div><div class="body"><h3>'+t.t[lang]+'</h3>'+
     '<div class="meta"><span class="pill">'+t.dur[lang]+'</span><span class="pill alt">'+t.loc[lang]+'</span></div>'+
     '<p>'+t.d[lang]+'</p>'+
@@ -2062,6 +2067,20 @@ applyLang();
  }
  function scan(){document.querySelectorAll(".grid,.programs").forEach(init)}
  scan(); setInterval(scan,1500);
+})();
+</script>
+<script>
+(function(){
+ function show(mode){
+  var ex=document.getElementById("experiences"),more=document.getElementById("more"),pr=document.getElementById("programs");
+  if(mode==="experiences"){ex.style.display="";more.style.display="";pr.style.display="none";ex.scrollIntoView({behavior:"smooth"});}
+  else if(mode==="programs"){ex.style.display="none";more.style.display="none";pr.style.display="";pr.scrollIntoView({behavior:"smooth"});}
+  else{ex.style.display="";more.style.display="";pr.style.display="";}
+ }
+ document.querySelectorAll("[data-eg-filter]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.egFilter)})});
+ document.querySelectorAll('a[href="#experiences"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();show("experiences")})});
+ document.querySelectorAll('a[href="#programs"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();show("programs")})});
+ if(location.hash==="#programs")show("programs"); else if(location.hash==="#experiences")show("experiences");
 })();
 </script>
 </body>
