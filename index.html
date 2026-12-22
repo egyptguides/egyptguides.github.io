@@ -229,8 +229,8 @@ input,select,textarea{font-size:16px}
 <link rel="stylesheet" href="account.css">
 
 <style id="eg-carousel">
-.grid,.programs{display:flex!important;overflow-x:auto;scroll-snap-type:x proximity;gap:18px;padding:6px 2px 16px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.grid>.card,.programs>.card,.programs>article{flex:0 0 min(320px,86vw);scroll-snap-align:start}
+.grid,.programs{display:flex!important;overflow-x:auto;scroll-snap-type:none;scroll-behavior:auto;gap:18px;padding:6px 2px 16px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.grid>.card,.programs>.card,.programs>article{flex:0 0 min(320px,86vw)}
 @media(prefers-reduced-motion:reduce){.grid,.programs{scroll-behavior:auto}}
 </style>
 </head>
@@ -2044,16 +2044,18 @@ applyLang();
  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
  function init(el){
   if(!el||el.dataset.egAuto) return; el.dataset.egAuto="1";
-  var paused=false,dir=1,last=performance.now();
+  var paused=false,dir=1,last=performance.now(),pos=el.scrollLeft||0;
   ["pointerenter","pointerdown","touchstart","focusin"].forEach(function(e){el.addEventListener(e,function(){paused=true},{passive:true})});
   ["pointerleave","pointerup","touchend","focusout"].forEach(function(e){el.addEventListener(e,function(){paused=false;last=performance.now()},{passive:true})});
   function step(now){
    var dt=Math.min(now-last,50); last=now;
    if(!paused && el.scrollWidth>el.clientWidth+10){
-     el.scrollLeft += dir*dt*0.045;
-     if(el.scrollLeft>=el.scrollWidth-el.clientWidth-2) dir=-1;
-     if(el.scrollLeft<=2) dir=1;
-   }
+     pos += dir*dt*0.06;
+     var max=el.scrollWidth-el.clientWidth;
+     if(pos>=max){pos=max;dir=-1;}
+     if(pos<=0){pos=0;dir=1;}
+     el.scrollLeft=pos;
+   } else { pos=el.scrollLeft; }
    requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
