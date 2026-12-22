@@ -227,6 +227,12 @@ input,select,textarea{font-size:16px}
 @media(max-width:400px){.ctr button{width:32px;height:32px}.ctr .ctl{gap:2px}.ctr output{min-width:18px}}
 </style>
 <link rel="stylesheet" href="account.css">
+
+<style id="eg-carousel">
+.grid,.programs{display:flex!important;overflow-x:auto;scroll-snap-type:x proximity;gap:18px;padding:6px 2px 16px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.grid>.card,.programs>.card,.programs>article{flex:0 0 min(320px,86vw);scroll-snap-align:start}
+@media(prefers-reduced-motion:reduce){.grid,.programs{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
@@ -500,7 +506,7 @@ var CAT = {
   food:"food", matareya:"food", downtown:"food",
   felucca:"out", "azhar-park":"out", "cairo-tower":"out", "wadi-degla":"out",
   alex:"trip", fayoum:"trip",
-  dahab:"beyond", sharm:"beyond", taba:"beyond", nuweiba:"beyond", siwa:"beyond", burullus:"beyond", matrouh:"beyond"
+  aswan:"beyond", hurghada:"beyond", luxor:"beyond", "port-said":"trip", sohag:"beyond", "desert-camping":"out", "egyptian-museum":"hist", "cairo-palaces":"hist", dahab:"beyond", sharm:"beyond", taba:"beyond", nuweiba:"beyond", siwa:"beyond", burullus:"beyond", matrouh:"beyond"
 };
 var CAT_ORDER = ["hist","food","out","trip","beyond"];
 
@@ -1910,6 +1916,17 @@ var L = function(k){return I18N[lang][k]};
 function art(h){
   return '<svg viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="130" fill="'+h[1]+'"/><circle cx="235" cy="38" r="22" fill="'+h[0]+'"/><path d="M0 100 C60 60 110 110 170 85 C220 65 260 95 300 80 L300 130 L0 130Z" fill="'+h[0]+'" opacity=".55"/><path d="M0 118 C70 90 140 125 210 105 C250 95 280 110 300 104 L300 130 L0 130Z" fill="#000" opacity=".18"/></svg>';
 }
+
+TOURS.push(
+{id:"aswan",t:{en:"Aswan and the Nubian Village",ar:"أسوان والقرية النوبية",de:"Assuan und das nubische Dorf"},d:{en:"Sail the Nile around Aswan islands and visit the colourful Nubian village.",ar:"إبحار في النيل حوالين جزر أسوان وزيارة القرية النوبية الملونة.",de:"Segeln auf dem Nil rund um Assuans Inseln und Besuch des nubischen Dorfs."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Aswan",ar:"أسوان",de:"Assuan"},img:"images/transport-nile.svg"},
+{id:"hurghada",t:{en:"Hurghada and the Red Sea",ar:"الغردقة والبحر الأحمر",de:"Hurghada und das Rote Meer"},d:{en:"Red Sea days: sea, reefs and boat time arranged around you.",ar:"أيام على البحر الأحمر متظبطة على اللي عايزه.",de:"Tage am Roten Meer, abgestimmt auf Ihre Wünsche."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Hurghada",ar:"الغردقة",de:"Hurghada"},img:"images/transport-nile.svg"},
+{id:"luxor",t:{en:"Luxor and Karnak Temple",ar:"الأقصر ومعبد الكرنك",de:"Luxor und der Karnak-Tempel"},d:{en:"Karnak columns and Luxor with a local guide.",ar:"أعمدة الكرنك والأقصر مع مرشد محلي.",de:"Karnak-Säulen und Luxor mit lokalem Guide."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Luxor",ar:"الأقصر",de:"Luxor"},img:"images/transport-nile.svg"},
+{id:"port-said",t:{en:"Port Said and the Suez Canal",ar:"بورسعيد وقناة السويس",de:"Port Said und der Suezkanal"},d:{en:"Where the Mediterranean meets the Suez Canal.",ar:"حيث البحر المتوسط يقابل قناة السويس.",de:"Wo Mittelmeer und Suezkanal aufeinandertreffen."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Port Said",ar:"بورسعيد",de:"Port Said"},img:"images/transport-nile.svg"},
+{id:"sohag",t:{en:"Sohag Countryside",ar:"ريف سوهاج",de:"Landschaft von Sohag"},d:{en:"Village and countryside life away from the usual route.",ar:"حياة القرية والريف بعيد عن المسار المعتاد.",de:"Dorfleben abseits der üblichen Route."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Sohag",ar:"سوهاج",de:"Sohag"},img:"images/transport-nile.svg"},
+{id:"desert-camping",t:{en:"Desert Camping Night",ar:"ليلة تخييم في الصحرا",de:"Wüstencamping-Nacht"},d:{en:"A night camping in the desert under the stars.",ar:"ليلة تخييم في الصحرا تحت النجوم.",de:"Eine Nacht Camping in der Wüste unter den Sternen."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Egyptian desert",ar:"صحرا مصر",de:"Ägyptische Wüste"},img:"images/transport-nile.svg"},
+{id:"egyptian-museum",t:{en:"Egyptian Museum in Tahrir",ar:"المتحف المصري في التحرير",de:"Ägyptisches Museum am Tahrir"},d:{en:"The original Egyptian Museum and its treasures.",ar:"المتحف المصري الأصلي وكنوزه.",de:"Das ursprüngliche Ägyptische Museum und seine Schätze."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Cairo",ar:"القاهرة",de:"Kairo"},img:"images/transport-nile.svg"},
+{id:"cairo-palaces",t:{en:"Cairo Museums and Palaces",ar:"متاحف وقصور القاهرة",de:"Museen und Paläste von Kairo"},d:{en:"Cairo museums and historic palaces around your interests.",ar:"متاحف وقصور القاهرة حسب اهتماماتك.",de:"Kairos Museen und Paläste nach Ihren Interessen."},dur:{en:"By arrangement",ar:"بالاتفاق",de:"Nach Vereinbarung"},loc:{en:"Cairo",ar:"القاهرة",de:"Kairo"},img:"images/transport-nile.svg"}
+);
 function card(t){
   var on = !!picked[t.id];
   var media = IMG[t.id] ? '<img src="'+IMG[t.id]+'" alt="'+t.t[lang]+'" loading="lazy">' : art(t.hue);
@@ -2021,5 +2038,29 @@ applyLang();
 <script type="module" src="account.js"></script>
 <button id="toTop" class="scrollnav" type="button" aria-label="Back to top">↑</button>
 <button id="toBottom" class="scrollnav" type="button" aria-label="Skip to bottom">↓</button>
+
+<script>
+(function(){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+ function init(el){
+  if(!el||el.dataset.egAuto) return; el.dataset.egAuto="1";
+  var paused=false,dir=1,last=performance.now();
+  ["pointerenter","pointerdown","touchstart","focusin"].forEach(function(e){el.addEventListener(e,function(){paused=true},{passive:true})});
+  ["pointerleave","pointerup","touchend","focusout"].forEach(function(e){el.addEventListener(e,function(){paused=false;last=performance.now()},{passive:true})});
+  function step(now){
+   var dt=Math.min(now-last,50); last=now;
+   if(!paused && el.scrollWidth>el.clientWidth+10){
+     el.scrollLeft += dir*dt*0.045;
+     if(el.scrollLeft>=el.scrollWidth-el.clientWidth-2) dir=-1;
+     if(el.scrollLeft<=2) dir=1;
+   }
+   requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+ }
+ function scan(){document.querySelectorAll(".grid,.programs").forEach(init)}
+ scan(); setInterval(scan,1500);
+})();
+</script>
 </body>
 </html>
