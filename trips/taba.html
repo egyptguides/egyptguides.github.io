@@ -164,7 +164,7 @@ function priceHtml(t){
 var PHOTOS_H = {en:"Photos",ar:"\u0635\u0648\u0631",de:"Fotos"};
 function esc(x){ return String(x).replace(/&amp;/g,"&").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
 function galleryItems(id){
-  var G = window.EG_GALLERY; var local=((window.EG_SIMSEM&&window.EG_SIMSEM[id]||[]).concat(window.EG_HIGHLIGHTS||[])).map(function(p){var u=(location.pathname.indexOf("/trips/")>=0?"../":"")+p;return{thumb:u,big:u,page:"#",by:"Egypt Guide",lic:"",name:"Egypt Guide photo"};});
+  var G = window.EG_GALLERY; var local=((window.EG_SIMSEM&&window.EG_SIMSEM[id]||[]).concat(window.EG_HIGHLIGHTS||[])).map(function(p){var u=/^(data:|https?:)/.test(p)?p:(location.pathname.indexOf("/trips/")>=0?"../":"")+p;return{thumb:u,big:u,page:"#",by:"Egypt Guide",lic:"",name:"Egypt Guide photo"};});
   if(!G || !G.T[id]) return local;
   return local.concat(G.T[id].map(function(i){
     var u = G.U[i], f = u[0];
