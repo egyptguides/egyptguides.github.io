@@ -229,8 +229,13 @@ input,select,textarea{font-size:16px}
 <link rel="stylesheet" href="account.css">
 
 <style id="eg-carousel">
-.grid,.programs{display:flex!important;overflow-x:auto;scroll-snap-type:none;scroll-behavior:auto;gap:18px;padding:6px 2px 16px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.grid,.programs{display:flex!important;overflow-x:auto;scroll-snap-type:none;scroll-behavior:smooth;gap:18px;padding:6px 2px 16px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .grid>.card,.programs>.card,.programs>article{flex:0 0 min(320px,86vw)}
+.eg-carousel-wrap{position:relative}
+.eg-carousel-btn{position:absolute;top:42%;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;padding:0}
+.eg-carousel-btn:hover{background:var(--nile);color:#fff}
+.eg-carousel-prev{left:6px}
+.eg-carousel-next{right:6px}
 @media(prefers-reduced-motion:reduce){.grid,.programs{scroll-behavior:auto}}
 </style>
 </head>
@@ -2053,27 +2058,27 @@ applyLang();
 
 <script>
 (function(){
- if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
  function init(el){
-  if(!el||el.dataset.egAuto) return; el.dataset.egAuto="1";
-  var paused=false,dir=1,last=performance.now(),pos=el.scrollLeft||0;
-  ["pointerenter","pointerdown","touchstart","focusin"].forEach(function(e){el.addEventListener(e,function(){paused=true},{passive:true})});
-  ["pointerleave","pointerup","touchend","focusout"].forEach(function(e){el.addEventListener(e,function(){paused=false;last=performance.now()},{passive:true})});
-  function step(now){
-   var dt=Math.min(now-last,50); last=now;
-   if(!paused && el.scrollWidth>el.clientWidth+10){
-     pos += dir*dt*0.06;
-     var max=el.scrollWidth-el.clientWidth;
-     if(pos>=max){pos=max;dir=-1;}
-     if(pos<=0){pos=0;dir=1;}
-     el.scrollLeft=pos;
-   } else { pos=el.scrollLeft; }
-   requestAnimationFrame(step);
+  if(!el||el.dataset.egArrows) return; el.dataset.egArrows="1";
+  var wrap=document.createElement("div"); wrap.className="eg-carousel-wrap";
+  el.parentNode.insertBefore(wrap,el); wrap.appendChild(el);
+  function btn(cls,label,glyph,dir){
+   var b=document.createElement("button");
+   b.type="button"; b.className="eg-carousel-btn "+cls; b.setAttribute("aria-label",label); b.textContent=glyph;
+   b.addEventListener("click",function(){
+    var card=el.querySelector(".card,article");
+    var amount=card?card.getBoundingClientRect().width+18:el.clientWidth*0.8;
+    var sign=document.documentElement.dir==="rtl"?-1:1;
+    el.scrollBy({left:dir*amount*sign,behavior:"smooth"});
+   });
+   wrap.appendChild(b);
   }
-  requestAnimationFrame(step);
+  btn("eg-carousel-prev","Previous","‹",-1);
+  btn("eg-carousel-next","Next","›",1);
  }
  function scan(){document.querySelectorAll(".grid,.programs").forEach(init)}
- scan(); setInterval(scan,1500);
+ scan();
+ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 <script>
